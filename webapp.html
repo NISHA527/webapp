@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Modern Responsive Web App — Single File</title>
+  <meta name="description" content="A clean, responsive single-file web app starter (HTML + CSS + small JS)." />
+
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --accent:#6ee7b7;
+      --glass: rgba(255,255,255,0.04);
+      --radius:14px;
+      --maxw:1100px;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,#061225 0%, #07132a 60%);
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:32px 20px;
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+      min-height:100vh;
+    }
+
+    .app{
+      width:100%;
+      max-width:var(--maxw);
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:20px;
+      padding:28px;
+      box-shadow:0 8px 30px rgba(2,6,23,0.7);
+      backdrop-filter: blur(6px);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+
+    header{
+      display:flex;
+      gap:20px;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:22px;
+    }
+
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{
+      width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#60a5fa);
+      display:inline-grid;place-items:center;font-weight:700;color:#04202b
+    }
+    .title{font-weight:700;font-size:18px}
+    .subtitle{font-size:12px;color:var(--muted);margin-top:2px}
+
+    nav{display:flex;gap:14px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:14px}
+    .cta{background:linear-gradient(90deg,var(--accent),#60a5fa);padding:10px 14px;border-radius:10px;color:#022029;font-weight:700;text-decoration:none}
+
+    /* Mobile nav */
+    .hamburger{display:none;border:0;background:transparent;color:var(--muted);font-size:22px}
+
+    .main{
+      display:grid;
+      grid-template-columns:1fr 420px;
+      gap:22px;
+      align-items:start;
+    }
+
+    .hero{
+      background:var(--glass);
+      border-radius:var(--radius);
+      padding:26px;
+      min-height:300px;
+    }
+
+    h1{margin:0;font-size:28px}
+    p.lead{color:var(--muted);margin-top:12px}
+
+    .features{
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0,1fr));
+      gap:12px;margin-top:18px
+    }
+    .feature{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:12px;border-radius:12px}
+    .feature h4{margin:0 0 6px 0}
+    .feature p{margin:0;color:var(--muted);font-size:13px}
+
+    /* Side card */
+    .card{
+      background:linear-gradient(180deg,#071226, #071027);
+      border-radius:16px;padding:18px;border:1px solid rgba(255,255,255,0.03);
+    }
+
+    .signup label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+    .signup input, .signup textarea{width:100%;padding:10px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:inherit}
+    .signup button{width:100%;margin-top:12px;padding:10px;border-radius:10px;border:0;font-weight:700;background:linear-gradient(90deg,var(--accent),#60a5fa);cursor:pointer}
+
+    footer{text-align:center;color:var(--muted);margin-top:20px;font-size:13px}
+
+    /* responsive */
+    @media (max-width:980px){
+      .main{grid-template-columns:1fr}
+      nav{display:none}
+      .hamburger{display:inline-block}
+    }
+
+    @media (max-width:520px){
+      body{padding:18px}
+      h1{font-size:22px}
+      .logo{width:40px;height:40px}
+    }
+  </style>
+</head>
+<body>
+  <div class="app" role="application">
+    <header>
+      <div class="brand">
+        <div class="logo">W</div>
+        <div>
+          <div class="title">WaveApp</div>
+          <div class="subtitle">clean starter • HTML + CSS + JS</div>
+        </div>
+      </div>
+
+      <nav aria-label="Primary navigation">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+        <a href="#" class="cta">Get Started</a>
+      </nav>
+
+      <button class="hamburger" aria-expanded="false" aria-controls="mobileMenu">☰</button>
+    </header>
+
+    <main class="main">
+      <section class="hero" aria-labelledby="heroTitle">
+        <h1 id="heroTitle">Build faster — launch sooner.</h1>
+        <p class="lead">Modern responsive single-file starter you can use for prototypes or small projects. Lightweight, accessible, and easy to extend.</p>
+
+        <div class="features" id="features">
+          <div class="feature">
+            <h4>Responsive by default</h4>
+            <p>Layouts adapt to any screen using modern CSS grid and flex techniques.</p>
+          </div>
+          <div class="feature">
+            <h4>Accessible markup</h4>
+            <p>Simple semantic HTML with ARIA attributes where useful.</p>
+          </div>
+          <div class="feature">
+            <h4>Reusable components</h4>
+            <p>Cards, forms and navigation you can copy into any project.</p>
+          </div>
+          <div class="feature">
+            <h4>Small JS</h4>
+            <p>Only a few lines to toggle mobile nav and handle the demo form.</p>
+          </div>
+        </div>
+
+        <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+          <a class="cta" href="#contact">Start free trial</a>
+          <a href="#pricing" style="color:var(--muted);text-decoration:none;padding:10px 14px;background:transparent;border-radius:10px;">View pricing</a>
+        </div>
+      </section>
+
+      <aside class="card">
+        <h3 style="margin-top:0">Quick signup</h3>
+        <p style="color:var(--muted);font-size:13px;margin-bottom:12px">Get a 14-day trial — no credit card required.</p>
+
+        <form class="signup" id="signup" aria-labelledby="signupTitle">
+          <label for="name">Full name</label>
+          <input id="name" name="name" required placeholder="Jane Doe" />
+
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required placeholder="you@company.com" />
+
+          <label for="message">Tell us what you're building</label>
+          <textarea id="message" name="message" rows="3" placeholder="A short note..." ></textarea>
+
+          <button type="submit">Start free trial</button>
+          <div id="signupMsg" role="status" aria-live="polite" style="margin-top:10px;color:var(--accent);display:none">Thanks — we sent your trial link!</div>
+        </form>
+
+        <hr style="border:none;border-top:1px solid rgba(255,255,255,0.03);margin:14px 0" />
+        <div style="font-size:13px;color:var(--muted)">
+          <strong>Need help?</strong>
+          <p style="margin:6px 0 0 0">Email <a href="mailto:support@example.com" style="color:var(--accent);text-decoration:none">support@example.com</a></p>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      © <span id="year"></span> WaveApp — crafted with ♥ • <span style="color:var(--muted)">HTML • CSS • JS</span>
+    </footer>
+  </div>
+
+  <script>
+    // Fill year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile nav toggle (simple)
+    const ham = document.querySelector('.hamburger');
+    const nav = document.querySelector('nav');
+    ham.addEventListener('click', ()=>{
+      const open = ham.getAttribute('aria-expanded') === 'true';
+      ham.setAttribute('aria-expanded', String(!open));
+      nav.style.display = open ? 'none' : 'flex';
+    });
+
+    // Demo signup handler
+    const signup = document.getElementById('signup');
+    const msg = document.getElementById('signupMsg');
+    signup.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      // fake submit
+      msg.style.display = 'block';
+      setTimeout(()=>{
+        msg.textContent = 'Welcome! Check your inbox for trial details.';
+      },800);
+      signup.reset();
+    });
+  </script>
+</body>
+</html>
